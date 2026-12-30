@@ -158,7 +158,7 @@ what we are doing.
 
 ```output
 echo "Saving summary..."
-mkdir -p ~/dc_workshops/docs
+mkdir -p ~/dc_workshop/docs
 cat */summary.txt > ~/dc_workshop/docs/fastqc_summaries.txt
 ```
 
@@ -195,6 +195,7 @@ for filename in *.zip
     done
 
 echo "Saving summary..."
+mkdir -p ~/dc_workshop/docs
 cat */summary.txt > ~/dc_workshop/docs/fastqc_summaries.txt
 ```
 
@@ -238,11 +239,12 @@ curl -O https://datacarpentry.org/wrangling-genomics/files/run_variant_calling.s
 Our variant calling workflow has the following steps:
 
 1. Index the reference genome for use by bwa and samtools.
-2. Align reads to reference genome.
+2. Align reads to the reference genome.
 3. Convert the format of the alignment to sorted BAM, with some intermediate steps.
-4. Calculate the read coverage of positions in the genome.
-5. Detect the single nucleotide variants (SNVs).
-6. Filter and report the SNVs in VCF (variant calling format).
+4. Index the sorted BAM file for later alignment visualization.
+5. Calculate the read coverage of positions in the genome.
+6. Detect the single nucleotide variants (SNVs).
+7. Filter and report the SNVs in VCF (variant calling format).
 
 Let's go through this script together:
 
@@ -352,7 +354,7 @@ We can use the `base` variable to access both the `base_1.fastq` and `base_2.fas
     bam=~/dc_workshop/results/bam/${base}.aligned.bam
     sorted_bam=~/dc_workshop/results/bam/${base}.aligned.sorted.bam
     raw_bcf=~/dc_workshop/results/bcf/${base}_raw.bcf
-    variants=~/dc_workshop/results/bcf/${base}_variants.vcf
+    variants=~/dc_workshop/results/vcf/${base}_variants.vcf
     final_variants=~/dc_workshop/results/vcf/${base}_final_variants.vcf     
 ```
 
@@ -376,7 +378,11 @@ And finally, the actual workflow steps:
     samtools sort -o $sorted_bam $bam 
 ```
 
-4) index the BAM file for display purposes:
+4) index the sorted BAM file for alignment visualization (creating a `.bai`
+index used by viewers such as `samtools tview` or IGV from the optional
+visualization section of the previous episode; `bcftools mpileup` does not
+require the index, which is why we did not run `samtools index` before calling
+variants earlier):
 
 ```output
     samtools index $sorted_bam

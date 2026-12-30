@@ -47,11 +47,11 @@ Often times, the first step in a bioinformatic workflow is getting the data you 
 
 We are studying a population of *Escherichia coli* (designated Ara-3), which were propagated for more than 50,000 generations in a glucose-limited minimal medium. We will be working with three samples from this experiment, one from 5,000 generations, one from 15,000 generations, and one from 50,000 generations. The population changed substantially during the course of the experiment, and we will be exploring how with our variant calling workflow.
 
-The data are paired-end, so we will download two files for each sample. We will use the [European Nucleotide Archive](https://www.ebi.ac.uk/ena) to get our data. The ENA "provides a comprehensive record of the world's nucleotide sequencing information, covering raw sequencing data, sequence assembly information and functional annotation." The ENA also provides sequencing data in the fastq format, an important format for sequencing reads that we will be learning about today.
+The data are paired-end, so we will download two files for each sample (forward reads in `*_1.fastq.gz` and reverse reads in `*_2.fastq.gz`). We will use the [European Nucleotide Archive](https://www.ebi.ac.uk/ena) to get our data. The ENA "provides a comprehensive record of the world's nucleotide sequencing information, covering raw sequencing data, sequence assembly information and functional annotation." The ENA also provides sequencing data in the fastq format, an important format for sequencing reads that we will be learning about today.
 
 To download the data, run the commands below.
 
-Here we are using the `-p` option for `mkdir`. This option allows `mkdir` to create the new directory, even if one of the parent directories does not already exist. It also supresses errors if the directory already exists, without overwriting that directory.
+Here we are using the `-p` option for `mkdir`. This option allows `mkdir` to create the new directory, even if one of the parent directories does not already exist. It also suppresses errors if the directory already exists, without overwriting that directory.
 
 It will take about 15 minutes to download the files.
 
@@ -476,11 +476,13 @@ $ cd ~/dc_workshop/results/fastqc_untrimmed_reads/
 If we were working on our local computers, we would be able to look at
 each of these HTML files by opening them in a web browser.
 
-However, these files are currently sitting on our remote AWS
-instance, where our local computer can not see them.
-And, since we are only logging into the AWS instance via the
-command line - it does not have any web browser setup to display
-these files either.
+However, bioinformatics workflows are often run on remote Cloud Computing
+platforms (such as Amazon Web Services, AWS) or High-Performance Computing
+(HPC) clusters rather than on a personal computer. Because these HTML files
+are currently sitting on our remote AWS instance, our local computer cannot
+see them directly. And, since we are only logging into the AWS instance via
+the command line, it does not have a web browser set up to display these
+files either.
 
 So the easiest way to look at these webpage summary reports will be
 to transfer them to our local computers (i.e. your laptop).
